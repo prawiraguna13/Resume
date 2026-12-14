@@ -17,7 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   initSpotlightFollower();
   initDynamicYear();
-  initAvatarDetection();
   initHeroFlipCard();
 });
 
@@ -33,39 +32,17 @@ function initHeroFlipCard() {
     card.classList.toggle('is-flipped');
   });
 
+  card.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      card.classList.toggle('is-flipped');
+    }
+  });
+
   // On desktop with mouse: reset is-flipped when cursor leaves
   card.addEventListener('mouseleave', () => {
     card.classList.remove('is-flipped');
   });
-}
-
-/**
- * Otomatis mendeteksi jika user meletakkan file foto avatar.jpg / avatar.png
- */
-function initAvatarDetection() {
-  const avatarImgs = document.querySelectorAll('.avatar-photo');
-  const fallbackGraphic = document.querySelector('.avatar-network-graphic');
-  if (!avatarImgs.length) return;
-
-  const candidateExtensions = ['avatar.jpg', 'avatar.png', 'avatar.webp', 'foto.jpg', 'foto.png'];
-  
-  function tryLoad(index) {
-    if (index >= candidateExtensions.length) return;
-    const testImg = new Image();
-    testImg.src = candidateExtensions[index];
-    testImg.onload = () => {
-      avatarImgs.forEach((img) => {
-        img.src = candidateExtensions[index];
-        img.style.display = 'block';
-      });
-      if (fallbackGraphic) fallbackGraphic.style.display = 'none';
-    };
-    testImg.onerror = () => {
-      tryLoad(index + 1);
-    };
-  }
-
-  tryLoad(0);
 }
 
 /**
@@ -100,11 +77,7 @@ function initWhatsAppLinks() {
  */
 function initThemeToggle() {
   const toggleBtn = document.getElementById('themeToggle');
-  const html = document.documentElement;
-
-  // Retrieve saved preference or default to dark
-  const savedTheme = localStorage.getItem('neteng_theme') || 'dark';
-  html.setAttribute('data-theme', savedTheme);
+  const html = document.documentElement; // saved theme is applied by the inline script in <head>
 
   if (!toggleBtn) return;
 
@@ -123,7 +96,7 @@ function initThemeToggle() {
  */
 function initSpotlightFollower() {
   const spotlight = document.getElementById('spotlight');
-  if (!spotlight) return;
+  if (!spotlight || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   let mouseX = window.innerWidth / 2;
   let mouseY = window.innerHeight * 0.15;
