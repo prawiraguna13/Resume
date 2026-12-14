@@ -12,6 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <!-- Apply saved theme before first paint to avoid a dark flash for light-mode visitors -->
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('neteng_theme') || 'dark');</script>
 </head>
 <body>
   <!-- Ambient Warm Spotlight -->
@@ -125,12 +127,12 @@
           <div class="hero-glow-orb hero-glow-orb-purple" aria-hidden="true"></div>
 
           <!-- Frosted Glass Frame for Enlarged Portrait with 3D Flip -->
-          <div class="hero-portrait-card" id="heroPortraitCard" role="region" aria-label="Kartu Identitas Kian Tangguh Prawiraguna, arahkan mouse atau sentuh untuk membalik">
+          <div class="hero-portrait-card" id="heroPortraitCard" role="button" tabindex="0" aria-label="Kartu Identitas Kian Tangguh Prawiraguna, tekan untuk membalik">
             <div class="hero-flip-inner">
               <!-- FRONT FACE: Foto Portrait & Badges -->
               <div class="card-face card-face-front">
                 <div class="hero-portrait-inner">
-                  <img src="avatar.jpg" alt="Kian Tangguh Prawiraguna, S.Kom., Gr." class="hero-portrait-img avatar-photo" onerror="this.src='assets/kian-profile.jpg';">
+                  <img src="avatar.jpg" alt="Kian Tangguh Prawiraguna, S.Kom., Gr." class="hero-portrait-img avatar-photo">
                   <div class="hero-portrait-overlay"></div>
                   <div class="flip-hint-pill" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -213,7 +215,7 @@
                 <!-- ID Card Profile Mini -->
                 <div class="id-card-profile">
                   <div class="id-avatar-mini">
-                    <img src="avatar.jpg" alt="Kian Tangguh Prawiraguna" class="id-avatar-img avatar-photo" onerror="this.src='assets/kian-profile.jpg';">
+                    <img src="avatar.jpg" alt="Kian Tangguh Prawiraguna" class="id-avatar-img avatar-photo">
                   </div>
                   <div class="id-profile-info">
                     <h4 class="id-profile-name">Kian Tangguh P., S.Kom., Gr.</h4>
@@ -278,7 +280,7 @@
 
         <div class="about-grid">
           <div class="about-card bento-main">
-            <div class="card-icon">🎓</div>
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
             <h3>Pendidik Kejuruan IT & MikroTik Academy Trainer</h3>
             <p>
               Sebagai guru di <strong>SMK Cyber Media Jakarta</strong>, saya bertanggung jawab dalam penyelenggaraan kurikulum kejuruan Teknik Jaringan Komputer dan Telekomunikasi (TJKT) berbasis kebutuhan industri. Sekaligus mengemban amanah sebagai <strong>MikroTik Certified Academy Trainer (ACTR-2192)</strong> untuk melatih, menguji, dan mensertifikasi siswa secara internasional.
@@ -292,7 +294,7 @@
           </div>
 
           <div class="about-card">
-            <div class="card-icon">🌐</div>
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
             <h3>Routing & Switching Lab</h3>
             <p>
               Perancangan dan pengelolaan topologi lab praktikum: static routing, dynamic routing (OSPF, BGP), VLAN switching 802.1Q, DHCP relay, dan tunneling.
@@ -300,7 +302,7 @@
           </div>
 
           <div class="about-card">
-            <div class="card-icon">🏆</div>
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
             <h3>Pembimbing Kompetisi Teknologi</h3>
             <p>
               Mendampingi dan membimbing tim siswa dalam ajang kompetisi sains & inovasi teknologi tingkat nasional seperti <em>Samsung Solve for Tomorrow</em> dan LKS.
@@ -308,7 +310,7 @@
           </div>
 
           <div class="about-card">
-            <div class="card-icon">🛡️</div>
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
             <h3>Manajemen & Keamanan Jaringan</h3>
             <p>
               Implementasi firewall filter rules, bandwidth management (Queue Tree/PCQ), VPN site-to-site, dan pengamanan akses hotspot sekolah.
@@ -351,7 +353,7 @@
               <!-- Story Narrative -->
               <div class="timeline-story-box">
                 <div class="story-header">
-                  <span class="story-icon">🛰️</span>
+                  <span class="story-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></svg></span>
                   <span>Catatan Pengalaman: Menjaga Denyut Konektivitas Satelit & Jaringan Kritis</span>
                 </div>
                 <p class="story-paragraph">
@@ -394,7 +396,7 @@
                 <div class="company-title-group">
                   <h3 class="timeline-company">Cuatrodia Creative Circle — Pasar Minggu, Jakarta</h3>
                   <div class="timeline-meta">
-                    <span class="timeline-period">Jul 2026 - Sekarang (Freelance)</span>
+                    <span class="timeline-period">Juli 2026 - Desember 2026 (6 Bulan, Freelance)</span>
                     <span class="timeline-role">IT Support Specialist (Hybrid)</span>
                   </div>
                 </div>
@@ -403,7 +405,7 @@
               <!-- Story Narrative -->
               <div class="timeline-story-box">
                 <div class="story-header">
-                  <span class="story-icon">💾</span>
+                  <span class="story-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></svg></span>
                   <span>Catatan Pengalaman: Mengamankan Aset Kreatif via Synology NAS & Network</span>
                 </div>
                 <p class="story-paragraph">
@@ -453,7 +455,7 @@
               <!-- Story Narrative -->
               <div class="timeline-story-box">
                 <div class="story-header">
-                  <span class="story-icon">🤝</span>
+                  <span class="story-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
                   <span>Catatan Pengalaman: Dari Praktisi Menjadi Jembatan Siswa ke Dunia Industri</span>
                 </div>
                 <p class="story-paragraph">
@@ -497,26 +499,22 @@
           <!-- Skill Category 1 -->
           <div class="skill-category-card">
             <div class="cat-header">
-              <span class="cat-icon">🔀</span>
+              <span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></span>
               <h3 class="cat-title">MikroTik & Core Routing</h3>
             </div>
             <p class="cat-desc">Konfigurasi mendalam RouterOS untuk skala lab hingga distribusi jaringan.</p>
             <div class="skill-items">
               <div class="skill-item">
                 <div class="skill-name"><span>MikroTik RouterOS (v6 & v7)</span> <span class="skill-level">Trainer Expert</span></div>
-                <div class="skill-bar"><div class="skill-progress" style="width: 96%;"></div></div>
               </div>
               <div class="skill-item">
                 <div class="skill-name"><span>Dynamic Routing (OSPF & BGP)</span> <span class="skill-level">Lanjutan</span></div>
-                <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
               </div>
               <div class="skill-item">
                 <div class="skill-name"><span>Tunneling (EoIP, IPIP, PPTP/SSTP, WireGuard)</span> <span class="skill-level">Lanjutan</span></div>
-                <div class="skill-bar"><div class="skill-progress" style="width: 92%;"></div></div>
               </div>
               <div class="skill-item">
                 <div class="skill-name"><span>Bandwidth Management (Queue Tree & PCQ)</span> <span class="skill-level">Lanjutan</span></div>
-                <div class="skill-bar"><div class="skill-progress" style="width: 94%;"></div></div>
               </div>
             </div>
           </div>
@@ -524,26 +522,22 @@
           <!-- Skill Category 2 -->
           <div class="skill-category-card">
             <div class="cat-header">
-              <span class="cat-icon">🎓</span>
+              <span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
               <h3 class="cat-title">Pedagogi & Pelatihan Vokasi</h3>
             </div>
             <p class="cat-desc">Instruksi kejuruan, kurikulum berbasis lab, dan bimbingan sertifikasi.</p>
             <div class="skill-items">
               <div class="skill-item">
                 <div class="skill-name"><span>Instruktur MikroTik Academy (MTCNA Training)</span> <span class="skill-level">Certified ACTR</span></div>
-                <div class="skill-bar"><div class="skill-progress" style="width: 98%;"></div></div>
               </div>
               <div class="skill-item">
                 <div class="skill-name"><span>Penyusunan Kurikulum & Modul Lab TJKT</span> <span class="skill-level">Mahir</span></div>
-                <div class="skill-bar"><div class="skill-progress" style="width: 95%;"></div></div>
               </div>
               <div class="skill-item">
                 <div class="skill-name"><span>Pembimbingan Uji Kompetensi Keahlian (UKK)</span> <span class="skill-level">Lanjutan</span></div>
-                <div class="skill-bar"><div class="skill-progress" style="width: 92%;"></div></div>
               </div>
               <div class="skill-item">
                 <div class="skill-name"><span>Mentoring Kompetisi Sains & Inovasi Teknologi</span> <span class="skill-level">Aktif</span></div>
-                <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
               </div>
             </div>
           </div>
@@ -551,7 +545,7 @@
           <!-- Skill Category 3 -->
           <div class="skill-category-card">
             <div class="cat-header">
-              <span class="cat-icon">🛡️</span>
+              <span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
               <h3 class="cat-title">Network Security & Switching</h3>
             </div>
             <p class="cat-desc">Segmentasi jaringan lokal dan pertahanan perimeter keamanan.</p>
@@ -568,7 +562,7 @@
           <!-- Skill Category 4 -->
           <div class="skill-category-card">
             <div class="cat-header">
-              <span class="cat-icon">⚙️</span>
+              <span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
               <h3 class="cat-title">Perangkat & Ekosistem Alat</h3>
             </div>
             <p class="cat-desc">Alat software & hardware yang rutin digunakan dalam kegiatan instruksi & lab.</p>
@@ -713,7 +707,7 @@
               </svg>
               <div class="btn-macos-text">
                 <span class="btn-title">Email</span>
-                <span class="btn-subtext" style="color: #f87171;">tangguh.kian@gmail.com</span>
+                <span class="btn-subtext subtext-email">tangguh.kian@gmail.com</span>
               </div>
             </a>
 
@@ -725,7 +719,7 @@
               </svg>
               <div class="btn-macos-text">
                 <span class="btn-title">Linkedin</span>
-                <span class="btn-subtext" style="color: #38bdf8;">/in/kianprawiraguna</span>
+                <span class="btn-subtext subtext-linkedin">/in/kianprawiraguna</span>
               </div>
             </a>
           </div>
