@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSpotlightFollower();
   initDynamicYear();
   initHeroFlipCard();
+  initStoryToggle();
 });
 
 /**
@@ -140,4 +141,24 @@ function initDynamicYear() {
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
+}
+
+/**
+ * On phones, long experience stories start collapsed behind a "Baca selengkapnya" button
+ */
+function initStoryToggle() {
+  if (!window.matchMedia('(max-width: 768px)').matches) return;
+
+  document.querySelectorAll('.timeline-story-box').forEach((box) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'story-toggle';
+    btn.addEventListener('click', () => {
+      const collapsed = box.classList.toggle('is-collapsed');
+      btn.textContent = collapsed ? 'Baca selengkapnya ↓' : 'Tutup ↑';
+      btn.setAttribute('aria-expanded', String(!collapsed));
+    });
+    box.appendChild(btn);
+    btn.click(); // start collapsed
+  });
 }

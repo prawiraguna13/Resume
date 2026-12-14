@@ -2677,6 +2677,64 @@ body {
   }
 }
 
+/* Mobile optimizations: shorter header, bigger tap targets, collapsible stories */
+@media (max-width: 768px) {
+  /* Floating button and hero CTA already cover WhatsApp; frees room so the logo fits one line */
+  .nav-actions .wa-link {
+    display: none;
+  }
+
+  .nav-links {
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    padding: 0.7rem 0;
+  }
+
+  .theme-toggle-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Logo above the title gives the company name and dates the full card width */
+  .timeline-header-with-logo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .timeline-story-box.is-collapsed .story-paragraph {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .story-toggle {
+    margin-top: 0.5rem;
+    padding: 0.6rem 0;
+    min-height: 44px;
+    background: none;
+    border: 0;
+    color: var(--accent-primary);
+    font: 600 0.85rem var(--font-sans);
+    cursor: pointer;
+  }
+
+  /* WhatsApp, Email and LinkedIn already appear as big buttons right above */
+  .contact-details .c-item:nth-child(-n+3) {
+    display: none;
+  }
+
+  .footer-links a {
+    display: inline-block;
+    padding: 0.75rem 0.25rem;
+  }
+}
+
 /* Respect visitors who turn off animations in their OS settings */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
